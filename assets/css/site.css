@@ -712,3 +712,20 @@ h1.display .thin { font-weight: 150; letter-spacing: -0.02em; }
 h1.display .grad { font-weight: 900; }
 h1.display .heavy { font-weight: 800; }
 @media (min-width: 1280px) { h1.display { font-size: clamp(64px, 4.6vw, 112px); } }
+
+/* fit, don't fill: the page is 90% wide, but each block takes only the width
+   its content needs. Short tables, charts, calculators and rows of a few
+   cards stay compact and left-aligned instead of stretching edge to edge.
+   (Selectors start with main/body so they also win over each stage.css.) */
+main .table-wrap, body .table-wrap { width: fit-content; max-width: 100%; }
+main .table-wrap > table, body .table-wrap > table { width: auto; }
+main pre { width: fit-content; max-width: 100%; min-width: min(100%, 520px); box-sizing: border-box; }
+.gantt, .timeline { max-width: 1240px; }
+.calc { max-width: 1240px; }
+.flow, .map-teaser, .pager.pager-rich { max-width: 1320px; }
+.module { max-width: 1400px; }
+/* rows of up to three cards, and rows of four, stop growing at a natural width;
+   longer card lists keep adding columns as the screen widens */
+.grid:not(:has(> :nth-child(4))) { max-width: 1320px; }
+.grid:has(> :nth-child(4)):not(:has(> :nth-child(5))) { max-width: 1560px; }
+#chain .grid { max-width: none; }
