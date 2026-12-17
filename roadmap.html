@@ -16,31 +16,116 @@
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/site.js"></script>
   <style>
-    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 22px 0 8px; counter-reset: m; }
-    .flow .f { position: relative; padding: 14px 16px 14px 18px; background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--d); margin-right: 22px; border-radius: 12px; }
-    .flow .f:not(:last-child)::after { content: ""; position: absolute; right: -19px; top: 50%; width: 14px; height: 14px; border-top: 3px solid var(--muted); border-right: 3px solid var(--muted); transform: translateY(-50%) rotate(45deg); }
-    .flow .f b { display: block; font-size: 15px; line-height: 1.3; } .flow .f small { color: var(--muted); font-size: 12.5px; }
-    .flow .f .n { font-size: 12px; font-weight: 800; color: var(--d); text-transform: uppercase; letter-spacing: .05em; }
-    @media (max-width: 900px) { .flow { grid-template-columns: 1fr; gap: 18px; } .flow .f { margin-right: 0; }
-      .flow .f:not(:last-child)::after { right: 50%; top: auto; bottom: -16px; transform: translateX(50%) rotate(135deg); } }
-    .module { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 22px 0; border-top: 1px solid var(--border); }
-    .module .num { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--d-bg); color: var(--d); }
-    .module .num svg { width: 30px; height: 30px; }
-    .module h2 { margin: 0 0 4px; font-size: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .module .q { font-size: 17px; color: var(--muted); margin: 0 0 10px; }
-    .module .analogy { font-style: italic; color: var(--muted); margin: 0 0 12px; }
-    .module .cols { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 14px; }
-    @media (max-width: 900px) { .module { grid-template-columns: 1fr; } .module .cols { grid-template-columns: 1fr; } }
-    .module .box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
-    .module .box h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-    .module ul { margin: 0; padding-left: 18px; } .module li { margin: 4px 0; font-size: 14.5px; }
-    .parts { list-style: none; padding: 0 !important; } .parts li { display: flex; gap: 8px; align-items: baseline; }
-    .out { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: var(--d-bg); font-size: 14.5px; }
-    .out b { color: var(--d); }
-    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+    .rm-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 32px; align-items: center; padding: 34px 0 8px; max-width: 1320px; }
+    .rm-hero h1 { margin: 6px 0 12px; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.05; }
+    @media (max-width: 900px) { .rm-hero { grid-template-columns: 1fr; gap: 20px; } }
+    .rm-hero .lead { margin: 0 0 14px; }
+    .rm-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .rm-jump a { display: inline-flex; align-items: center; gap: 6px; }
+    .rm-jump a i { font-style: normal; font-weight: 700; color: var(--d); }
+    .rm-status { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; box-shadow: 0 8px 28px rgba(0,0,0,.05); }
+    .rm-status .ring { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+    .rm-status .ring svg { width: 92px; height: 92px; flex: none; }
+    .rm-status .ring b { font-family: var(--display); font-size: 22px; display: block; line-height: 1.2; }
+    .rm-status .ring span { color: var(--muted); font-size: 14px; }
+    .rm-steps { list-style: none; margin: 0; padding: 0; }
+    .rm-steps li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--border); font-size: 14.5px; }
+    .rm-steps li i { width: 18px; height: 18px; border-radius: 50%; margin-top: 3px; border: 2px solid var(--accent); }
+    .rm-steps li.done i { background: var(--accent); box-shadow: inset 0 0 0 3px var(--surface); }
+    .rm-steps li small { display: block; color: var(--muted); font-size: 13px; }
+
+    .rm-funnel { max-width: 1240px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px 8px; margin: 18px 0 12px; }
+    .rm-row { display: grid; grid-template-columns: 34px minmax(170px, 250px) minmax(0, 1fr) 96px; gap: 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--border); }
+    .rm-row:first-child { border-top: 0; }
+    .rm-row .m { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; background: var(--d-bg); color: var(--d); }
+    .rm-row .m.land { background: var(--surface-2); color: var(--muted); }
+    .rm-row .t b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+    .rm-row .t small { color: var(--muted); font-size: 12.5px; line-height: 1.35; display: block; }
+    .rm-row .bar { height: 16px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .rm-row .bar span { display: block; height: 100%; min-width: 4px; border-radius: 999px; background: var(--d); }
+    .rm-row:not([class*="d-"]) .bar span { background: var(--muted); opacity: .55; }
+    .rm-row.limit .bar span { background: #c0392b; }
+    .rm-row.grow .bar span { background: repeating-linear-gradient(135deg, var(--d) 0 6px, color-mix(in srgb, var(--d) 70%, transparent) 6px 12px); }
+    .rm-row .v { text-align: right; font-family: var(--display); font-weight: 700; font-size: 17px; white-space: nowrap; }
+    .rm-row .v small { display: block; font-family: var(--font); font-weight: 400; font-size: 12px; color: var(--muted); }
+    @media (max-width: 760px) {
+      .rm-row { grid-template-columns: 30px 1fr 80px; row-gap: 6px; }
+      .rm-row .bar { grid-column: 2 / 4; grid-row: 2; }
+    }
+    .rm-takeaways { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; max-width: 1240px; }
+
+    .rm-pipe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; max-width: 1320px; margin: 18px 0 8px; }
+    .rm-node { position: relative; margin-right: 34px; background: var(--surface); border: 1px solid var(--border); border-top: 5px solid var(--d); border-radius: 14px; padding: 14px 16px; text-decoration: none; color: var(--text); transition: box-shadow .15s ease, transform .15s ease; }
+    .rm-node:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
+    .rm-node .n { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--d); }
+    .rm-node b { display: block; font-family: var(--display); font-size: 19px; font-weight: 700; margin: 2px 0 8px; }
+    .rm-node code { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 8px; background: var(--d-bg); color: var(--text); }
+    .rm-node small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 6px; line-height: 1.4; }
+    .rm-node:not(:last-child)::after { content: ""; position: absolute; right: -27px; top: 50%; width: 12px; height: 12px; border-top: 3px solid var(--muted); border-right: 3px solid var(--muted); transform: translateY(-50%) rotate(45deg); }
+    .rm-node:last-child { margin-right: 0; }
+    @media (max-width: 900px) {
+      .rm-pipe { grid-template-columns: 1fr; gap: 26px; }
+      .rm-node { margin-right: 0; }
+      .rm-node:not(:last-child)::after { right: 50%; top: auto; bottom: -21px; transform: translateX(50%) rotate(135deg); }
+    }
+
+    .rm-mod { display: grid; grid-template-columns: minmax(240px, 380px) minmax(0, 1fr); gap: 28px; padding: 30px 0; border-top: 1px solid var(--border); max-width: 1400px; scroll-margin-top: 80px; }
+    .rm-mod .art { position: sticky; top: 84px; align-self: start; }
+    .rm-mod .art a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 8px 26px rgba(0,0,0,.08); }
+    .rm-mod .art img { display: block; width: 100%; height: auto; }
+    .rm-mod .art .btn { margin-top: 12px; }
+    .rm-mod .eyebrow { color: var(--d); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .rm-mod h2 { margin: 6px 0 4px; font-size: clamp(24px, 2.4vw, 32px); }
+    .rm-mod .q { font-size: 18px; margin: 0 0 6px; color: var(--text); }
+    .rm-mod .analogy { font-style: italic; color: var(--muted); margin: 0 0 16px; }
+    .rm-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; max-width: 760px; }
+    .rm-results div { background: var(--d-bg); border-radius: 14px; padding: 12px 16px; }
+    .rm-results b { display: block; font-family: var(--display); font-size: 28px; font-weight: 800; color: var(--d); line-height: 1.1; letter-spacing: -0.02em; }
+    .rm-results span { font-size: 13.5px; color: var(--text); line-height: 1.4; display: block; margin-top: 4px; }
+    .rm-mod h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+    .rm-parts { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 6px; }
+    .rm-parts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 15px; }
+    .rm-parts li svg { width: 18px; height: 18px; margin-top: 3px; color: var(--d); }
+    .rm-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .rm-cols .box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .rm-cols ul { margin: 0; padding-left: 18px; } .rm-cols li { margin: 3px 0; font-size: 14px; }
+    .rm-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rm-tags span { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+    .rm-out { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 14px; border-radius: 12px; border: 1px dashed var(--d); font-size: 14.5px; }
+    .rm-out code { font-size: 13px; padding: 2px 8px; border-radius: 6px; background: var(--d-bg); color: var(--text); }
+    .rm-out .arrow { color: var(--d); font-weight: 700; }
+    .rm-where { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    @media (max-width: 900px) {
+      .rm-mod { grid-template-columns: 1fr; gap: 16px; }
+      .rm-mod .art { position: static; max-width: 520px; }
+      .rm-cols { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) { .rm-results { grid-template-columns: 1fr; } }
+
+    .rm-next { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 1400px; counter-reset: v; }
+    .rm-next .card { border-top: 4px solid var(--d); }
+    .rm-next .card h3 { margin: 4px 0 8px; font-size: 17px; }
+    .rm-next .card .k { font-size: 12px; font-weight: 700; color: var(--d); text-transform: uppercase; letter-spacing: .08em; }
+    .rm-next ul { margin: 0; padding-left: 18px; } .rm-next li { font-size: 14px; margin: 3px 0; }
+    @media (max-width: 1000px) { .rm-next { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .rm-next { grid-template-columns: 1fr; } }
+    .rm-cta { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin-top: 16px; padding: 18px 22px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); max-width: 1400px; }
+    .rm-cta p { margin: 0; max-width: 70ch; }
+
+    .rm-principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 1400px; counter-reset: p; }
+    .rm-principles .card { position: relative; padding-top: 44px; }
+    .rm-principles .card::before { counter-increment: p; content: counter(p); position: absolute; top: 14px; left: 18px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: var(--accent); color: var(--accent-contrast); }
+    @media (max-width: 1000px) { .rm-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .rm-principles { grid-template-columns: 1fr; } }
+
+    .rm-chain { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; max-width: 1240px; margin: 12px 0 6px; }
+    .rm-chain a { display: grid; justify-items: center; gap: 4px; padding: 10px 4px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); text-decoration: none; color: var(--muted); font-size: 12.5px; font-weight: 600; opacity: .7; }
+    .rm-chain a svg { width: 22px; height: 22px; color: var(--d); }
+    .rm-chain a.on { opacity: 1; color: var(--text); border-color: var(--d); background: var(--d-bg); box-shadow: inset 0 -3px 0 var(--d); }
+    .rm-chain a small { font-size: 11px; font-weight: 700; color: var(--d); }
+    @media (max-width: 760px) { .rm-chain { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
     .st-done { background: #3f6b34; color: #fff; } .st-build { background: #1f63b8; color: #fff; } .st-next { background: #e3a64b; color: #1f2a20; } .st-plan { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
-    .where { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
   </style>
 </head>
 <body>
@@ -60,95 +145,169 @@
 </header>
 
 <main class="container">
-  <section class="hero" style="padding-bottom:4px">
-    <span class="eyebrow">Build roadmap</span>
-    <h1>Phase 1: built one module at a time</h1>
-    <p class="lead">The twelve stages describe the whole system. Phase 1 builds its foundation in a fixed order, and each module is finished before the next one starts: first the land, then the water, then where the two meet for irrigation, and finally what to grow there.</p>
-    <p class="note">Sequence set with the project's academic lead. Each module's output is the next module's input. <strong>All four modules are built (v0.1, synthetic demos).</strong> Next: validate each with the pilot woreda's real data, in the same order.</p>
+  <section class="rm-hero">
+    <div>
+      <span class="eyebrow">Build roadmap</span>
+      <h1>Phase 1: built one module at a time</h1>
+      <p class="lead">The twelve stages describe the whole system. Phase 1 builds its foundation in a fixed order: first the land, then the water, then where the two meet for irrigation, and finally what to grow there. Each module is finished before the next one starts, and each one's output is the next one's input.</p>
+      <p class="note">Sequence set with the project's academic lead. All numbers on this page come from synthetic demos, not real land.</p>
+      <nav class="rm-jump" aria-label="Jump to a module"><a class="chip d-plan" href="#module-1"><i>1</i>Land</a><a class="chip d-produce" href="#module-2"><i>2</i>Water</a><a class="chip d-plan" href="#module-3"><i>3</i>Irrigable land</a><a class="chip d-sell" href="#module-4"><i>4</i>Crops</a></nav>
+    </div>
+    <aside class="rm-status" aria-label="Phase 1 status">
+      <div class="ring"><svg viewBox="0 0 92 92" role="img" aria-label="4 of 4 modules built"><circle cx="46" cy="46" r="38" fill="none" stroke="var(--accent)" stroke-width="9" stroke-dasharray="53.69 185.07" stroke-dashoffset="0.00" transform="rotate(-90 46 46)"/><circle cx="46" cy="46" r="38" fill="none" stroke="var(--accent)" stroke-width="9" stroke-dasharray="53.69 185.07" stroke-dashoffset="-59.69" transform="rotate(-90 46 46)"/><circle cx="46" cy="46" r="38" fill="none" stroke="var(--accent)" stroke-width="9" stroke-dasharray="53.69 185.07" stroke-dashoffset="-119.38" transform="rotate(-90 46 46)"/><circle cx="46" cy="46" r="38" fill="none" stroke="var(--accent)" stroke-width="9" stroke-dasharray="53.69 185.07" stroke-dashoffset="-179.07" transform="rotate(-90 46 46)"/><text x="46" y="52" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor" font-family="Outfit, sans-serif">4/4</text></svg><div><b>All modules built</b><span>11 of 11 parts at v0.1, each with code, tests, a demo and a page</span></div></div>
+      <ol class="rm-steps">
+        <li class="done"><i></i><span>Build the four modules <small>Domain model, code, tests, synthetic demo, page</small></span></li>
+        <li><i></i><span>Validate with the pilot woreda's real data <small>Same order: land, water, irrigable land, crops</small></span></li>
+        <li><i></i><span>Phase 2: the rest of the chain <small>Inputs, field work, harvest, storage, transport, markets</small></span></li>
+      </ol>
+    </aside>
   </section>
 
-  <div class="flow" aria-label="Phase 1 sequence">
-      <div class="f d-plan"><span class="n">Module 1 · <span class="badge st-done">v0.1 built</span></span><b>Agricultural land availability and suitability</b><small>AvailableLand</small></div>
-      <div class="f d-produce"><span class="n">Module 2 · <span class="badge st-done">v0.1 built</span></span><b>Water resource availability mapping</b><small>WaterAvailabilityMap</small></div>
-      <div class="f d-plan"><span class="n">Module 3 · <span class="badge st-done">v0.1 built</span></span><b>Irrigated land suitability analysis</b><small>IrrigatedSuitability</small></div>
-      <div class="f d-sell"><span class="n">Module 4 · <span class="badge st-done">v0.1 built</span></span><b>High-value crop production guidance</b><small>CropGuide</small></div>
-  </div>
+  <section id="story" style="padding-top:30px">
+    <h2>One landscape, four questions</h2>
+    <p class="section-intro">All four modules ran on the same synthetic highland landscape, and each one read the previous module's hand-off file. Follow the hectares down: every module removes the land that fails its question.</p>
+    <div class="rm-funnel" aria-label="How the land narrows through the four modules">
+    <div class="rm-row narrow"><span class="m land" title="The landscape">&#9650;</span><div class="t"><b>The demo landscape</b><small>A synthetic 16 km by 16 km highland woreda.</small></div><div class="bar" role="img" aria-label="100.0% of the landscape"><span style="width:100.00%"></span></div><div class="v">25,600 ha<small>100.0%</small></div></div>
+    <div class="rm-row narrow d-plan"><span class="m">1</span><div class="t"><b>May be farmed</b><small>Forest, water, wetland, steep and protected land are excluded.</small></div><div class="bar" role="img" aria-label="71.1% of the landscape"><span style="width:71.09%"></span></div><div class="v">18,200 ha<small>71.1%</small></div></div>
+    <div class="rm-row narrow d-plan"><span class="m">1</span><div class="t"><b>In use or expandable now</b><small>Conditional land (terraces, grazing, remote) waits for consent.</small></div><div class="bar" role="img" aria-label="55.7% of the landscape"><span style="width:55.69%"></span></div><div class="v">14,256 ha<small>55.7%</small></div></div>
+    <div class="rm-row narrow d-produce"><span class="m">2</span><div class="t"><b>Can reach a water source</b><small>By gravity, pumping or shallow wells; the rest relies on rain.</small></div><div class="bar" role="img" aria-label="46.9% of the landscape"><span style="width:46.88%"></span></div><div class="v">12,000 ha<small>46.9%</small></div></div>
+    <div class="rm-row narrow d-plan"><span class="m">3</span><div class="t"><b>Suitable for drip irrigation</b><small>Slope, soil depth and drainage fit the method (S1 or S2).</small></div><div class="bar" role="img" aria-label="30.9% of the landscape"><span style="width:30.88%"></span></div><div class="v">7,906 ha<small>30.9%</small></div></div>
+    <div class="rm-row limit d-plan"><span class="m">3</span><div class="t"><b>Dry-season water can irrigate</b><small>A full-cover reference crop in every dry month: water is the real limit.</small></div><div class="bar" role="img" aria-label="1.3% of the landscape"><span style="width:1.30%"></span></div><div class="v">334 ha<small>1.3%</small></div></div>
+    <div class="rm-row grow d-sell"><span class="m">4</span><div class="t"><b>Planted with high-value crops</b><small>Real crop curves and staggered planting stretch the same water.</small></div><div class="bar" role="img" aria-label="2.4% of the landscape"><span style="width:2.36%"></span></div><div class="v">603 ha<small>2.4%</small></div></div>
+    </div>
+    <div class="rm-takeaways">
+      <div class="callout d-plan"><strong>Water, not land, is the limit.</strong> Only 1.3% of the landscape can be irrigated in the dry season, although 7,906 ha has the right slope and soil. That is why module 2 maps water month by month instead of as a yearly total.</div>
+      <div class="callout d-sell"><strong>Why 603 ha after 334 ha?</strong> Module 3 assumes full crop cover in every dry month. Real crops use less water early and late in their cycle, and planting from October to January spreads their peaks, so module 4 fits more land into the same water.</div>
+    </div>
+  </section>
 
-  <section class="module d-plan" id="module-1">
-    <div class="num"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-01"/></svg></div>
+  <section id="handoffs" style="padding-top:26px">
+    <h2>How the modules hand over</h2>
+    <p class="section-intro">Each module writes one versioned record, and the next module reads only that record, never the other module's code. The record names below are the contracts between them.</p>
+    <div class="rm-pipe">
+      <a class="rm-node d-plan" href="#module-1"><span class="n">Module 1 · <span class="badge st-done">v0.1 built</span></span><b>Land</b><code>AvailableLand</code><small>Hectares available, and S1 or S2 per crop and cluster</small></a>
+      <a class="rm-node d-produce" href="#module-2"><span class="n">Module 2 · <span class="badge st-done">v0.1 built</span></span><b>Water</b><code>WaterAvailabilityMap</code><small>Per field, the reachable sources and the water they can give each month</small></a>
+      <a class="rm-node d-plan" href="#module-3"><span class="n">Module 3 · <span class="badge st-done">v0.1 built</span></span><b>Irrigable land</b><code>IrrigatedSuitability</code><small>S1 to N per method, and irrigable command areas with their water</small></a>
+      <a class="rm-node d-sell" href="#module-4"><span class="n">Module 4 · <span class="badge st-done">v0.1 built</span></span><b>Crops</b><code>CropGuide</code><small>Recommended crops per command area, with calendar, inputs and irrigation schedule</small></a>
+    </div>
+  </section>
+
+  <section class="rm-mod d-plan" id="module-1">
+    <div class="art">
+      <a href="/stages/01-land-intelligence/availability/" aria-label="Open module 1"><img src="/stages/01-land-intelligence/assets/availability-hero.svg" alt="" width="640" height="400" loading="lazy"></a>
+      <a class="btn" href="/stages/01-land-intelligence/availability/">Open module 1 &rarr;</a>
+    </div>
     <div>
-      <h2>Module 1: Agricultural land availability and suitability <span class="badge st-done">v0.1 built</span></h2>
+      <span class="eyebrow">Module 1 <span class="badge st-done">v0.1 built</span></span>
+      <h2>Agricultural land availability and suitability</h2>
       <p class="q">Which land may be farmed, and how well would each crop grow there?</p>
       <p class="analogy">First the land&#x27;s calendar (is it free?), then its skills (is it good?).</p>
-      <div class="cols">
-        <div class="box"><h3>Parts</h3><ul class="parts"><li><span class="badge st-done">v0.1 built</span><span><a href="/stages/01-land-intelligence/availability/">1a Land availability: in use, expandable, conditional, excluded</a></span></li><li><span class="badge st-done">v0.1 built</span><span><a href="/stages/01-land-intelligence/">1b Land suitability: FAO, AHP and deep learning, S1 to N per crop</a></span></li></ul></div>
-        <div class="box"><h3>Inputs</h3><ul><li>Land cover</li><li>Elevation and slope</li><li>Soils</li><li>Season rainfall and temperature</li><li>Protected areas, church forests, exclosures</li><li>Roads and communal grazing</li></ul></div>
-        <div class="box"><h3>Done when</h3><ul><li>Thresholds agreed with the woreda office and kebele land committees</li><li>Synthetic layers replaced by the pilot woreda&#x27;s real layers</li><li>Cropland, forest and suitability checked against field visits</li></ul></div>
+      <h3>What the demo found</h3>
+      <div class="rm-results"><div><b>18,200 ha</b><span>of the 25,600 ha demo landscape may be farmed (71%)</span></div><div><b>62%</b><span>of the land suited to teff is also available to farm</span></div></div>
+      <h3>Parts</h3>
+      <ul class="rm-parts"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><a href="/stages/01-land-intelligence/availability/">1a Land availability: in use, expandable, conditional, excluded</a></span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><a href="/stages/01-land-intelligence/">1b Land suitability: FAO, AHP and deep learning, S1 to N per crop</a></span></li></ul>
+      <div class="rm-cols">
+        <div class="box"><h3>Reads</h3><div class="rm-tags"><span>Land cover</span><span>Elevation and slope</span><span>Soils</span><span>Season rainfall and temperature</span><span>Protected areas, church forests, exclosures</span><span>Roads and communal grazing</span></div></div>
+        <div class="box"><h3>Done when</h3><ul><li>Thresholds agreed with the woreda office and kebele land committees</li><li>Cropland, forest and suitability checked on field visits</li></ul></div>
       </div>
-      <div class="out"><b>Hands to the next module:</b> AvailableLand: hectares available and S1 or S2 per crop and cluster</div>
-      <div class="where"><a class="chip" href="/stages/01-land-intelligence/">Stage 01</a></div>
+      <div class="rm-out"><span>Hands to module 2:</span><code>AvailableLand</code><span class="arrow">&rarr;</span><span>hectares available, and S1 or S2 per crop and cluster</span></div>
+      <div class="rm-where"><a class="chip" href="/stages/01-land-intelligence/">Stage 01: Land Intelligence &amp; Suitability</a></div>
     </div>
   </section>
-  <section class="module d-produce" id="module-2">
-    <div class="num"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-02"/></svg></div>
+  <section class="rm-mod d-produce" id="module-2">
+    <div class="art">
+      <a href="/stages/02-water-resources/water-availability/" aria-label="Open module 2"><img src="/stages/02-water-resources/assets/water-availability-hero.svg" alt="" width="640" height="400" loading="lazy"></a>
+      <a class="btn" href="/stages/02-water-resources/water-availability/">Open module 2 &rarr;</a>
+    </div>
     <div>
-      <h2>Module 2: Water resource availability mapping <span class="badge st-done">v0.1 built</span></h2>
+      <span class="eyebrow">Module 2 <span class="badge st-done">v0.1 built</span></span>
+      <h2>Water resource availability mapping</h2>
       <p class="q">Where can water come from for that land, and how much in each month?</p>
       <p class="analogy">A map of the wells and taps, not just the size of the tank.</p>
-      <div class="cols">
-        <div class="box"><h3>Parts</h3><ul class="parts"><li><span class="badge st-done">v0.1 built</span><span><a href="/stages/02-water-resources/">2a Monthly water budget for a cluster (river, wells, environmental flow)</a></span></li><li><span class="badge st-done">v0.1 built</span><span><a href="/stages/02-water-resources/water-availability/">2b Water source maps: streams and monthly flow, springs, groundwater potential</a></span></li><li><span class="badge st-done">v0.1 built</span><span><a href="/stages/02-water-resources/water-availability/">2c Water access per available field: gravity, pumped, shallow wells or harvest only</a></span></li></ul></div>
-        <div class="box"><h3>Inputs</h3><ul><li>AvailableLand from module 1</li><li>River network and flow records</li><li>Rainfall and evapotranspiration</li><li>Geology and recharge for groundwater</li><li>Existing schemes and water-user associations</li></ul></div>
-        <div class="box"><h3>Done when</h3><ul><li>Source maps checked with woreda water office records</li><li>Monthly volumes within agreed environmental-flow limits</li><li>Every available cell has a water-access class</li></ul></div>
+      <h3>What the demo found</h3>
+      <div class="rm-results"><div><b>84%</b><span>of the land in use or expandable can reach a water source (12,000 ha)</span></div><div><b>62%</b><span>could take water by gravity, without pumping</span></div></div>
+      <h3>Parts</h3>
+      <ul class="rm-parts"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><a href="/stages/02-water-resources/">2a Monthly water budget for a cluster (river, wells, environmental flow)</a></span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><a href="/stages/02-water-resources/water-availability/">2b Water source maps: streams and monthly flow, springs, groundwater potential</a></span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><a href="/stages/02-water-resources/water-availability/">2c Water access per available field: gravity, pumped, shallow wells or harvest only</a></span></li></ul>
+      <div class="rm-cols">
+        <div class="box"><h3>Reads</h3><div class="rm-tags"><span>AvailableLand from module 1</span><span>River network and flow records</span><span>Rainfall and evapotranspiration</span><span>Geology and recharge for groundwater</span><span>Existing schemes and water-user associations</span></div></div>
+        <div class="box"><h3>Done when</h3><ul><li>Source maps checked against woreda water office records</li><li>Monthly volumes kept within agreed environmental-flow limits</li></ul></div>
       </div>
-      <div class="out"><b>Hands to the next module:</b> WaterAvailabilityMap: per cell, the reachable sources and the water they can give each month</div>
-      <div class="where"><a class="chip" href="/stages/02-water-resources/">Stage 02</a></div>
+      <div class="rm-out"><span>Hands to module 3:</span><code>WaterAvailabilityMap</code><span class="arrow">&rarr;</span><span>per field, the reachable sources and the water they can give each month</span></div>
+      <div class="rm-where"><a class="chip" href="/stages/02-water-resources/">Stage 02: Water Resource Assessment</a></div>
     </div>
   </section>
-  <section class="module d-plan" id="module-3">
-    <div class="num"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-04"/></svg></div>
+  <section class="rm-mod d-plan" id="module-3">
+    <div class="art">
+      <a href="/stages/02-water-resources/irrigated-suitability/" aria-label="Open module 3"><img src="/stages/02-water-resources/assets/irrigated-suitability-hero.svg" alt="" width="640" height="400" loading="lazy"></a>
+      <a class="btn" href="/stages/02-water-resources/irrigated-suitability/">Open module 3 &rarr;</a>
+    </div>
     <div>
-      <h2>Module 3: Irrigated land suitability analysis <span class="badge st-done">v0.1 built</span></h2>
+      <span class="eyebrow">Module 3 <span class="badge st-done">v0.1 built</span></span>
+      <h2>Irrigated land suitability analysis</h2>
       <p class="q">Which available land can be irrigated well, by which method?</p>
-      <p class="analogy">Good land and water are not enough; they must meet: water has to reach the field at the right height and soil.</p>
-      <div class="cols">
-        <div class="box"><h3>Parts</h3><ul class="parts"><li><span class="badge st-done">v0.1 built</span><span><a href="/stages/02-water-resources/irrigated-suitability/">3a Irrigation land factors per method: slope, soil depth, drainage (texture and salinity flagged as missing)</a></span></li><li><span class="badge st-done">v0.1 built</span><span><a href="/stages/02-water-resources/irrigated-suitability/">3b Water access from module 2, and command areas per water body</a></span></li><li><span class="badge st-done">v0.1 built</span><span><a href="/stages/02-water-resources/irrigated-suitability/">3c Classes S1 to N per method (surface, sprinkler, drip) and water-limited hectares</a></span></li></ul></div>
-        <div class="box"><h3>Inputs</h3><ul><li>AvailableLand from module 1</li><li>WaterAvailabilityMap from module 2</li><li>Soil physical properties</li><li>Irrigation method requirements</li></ul></div>
-        <div class="box"><h3>Done when</h3><ul><li>Classes checked against existing irrigation schemes</li><li>Command areas agreed with water-user associations</li><li>Monthly water limits respected in every command area</li></ul></div>
+      <p class="analogy">Good land and good water are not enough; they must meet at the right height and on the right soil.</p>
+      <h3>What the demo found</h3>
+      <div class="rm-results"><div><b>7,906 ha</b><span>suitable (S1 or S2) for drip irrigation</span></div><div><b>334 ha</b><span>the dry-season water can actually irrigate by drip; 130 ha by surface</span></div></div>
+      <h3>Parts</h3>
+      <ul class="rm-parts"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><a href="/stages/02-water-resources/irrigated-suitability/">3a Irrigation land factors per method: slope, soil depth, drainage</a></span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><a href="/stages/02-water-resources/irrigated-suitability/">3b Water access from module 2, and command areas per water body</a></span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><a href="/stages/02-water-resources/irrigated-suitability/">3c Classes S1 to N per method (surface, sprinkler, drip) and water-limited hectares</a></span></li></ul>
+      <div class="rm-cols">
+        <div class="box"><h3>Reads</h3><div class="rm-tags"><span>AvailableLand from module 1</span><span>WaterAvailabilityMap from module 2</span><span>Soil physical properties</span><span>Irrigation method requirements</span></div></div>
+        <div class="box"><h3>Done when</h3><ul><li>Classes checked against existing irrigation schemes</li><li>Command areas agreed with water-user associations</li></ul></div>
       </div>
-      <div class="out"><b>Hands to the next module:</b> IrrigatedSuitability: S1 to N per method, and irrigable command areas with their water</div>
-      <div class="where"><a class="chip" href="/stages/01-land-intelligence/">Stage 01</a><a class="chip" href="/stages/02-water-resources/">Stage 02</a></div>
+      <div class="rm-out"><span>Hands to module 4:</span><code>IrrigatedSuitability</code><span class="arrow">&rarr;</span><span>S1 to N per method, and irrigable command areas with their water</span></div>
+      <div class="rm-where"><a class="chip" href="/stages/01-land-intelligence/">Stage 01: Land Intelligence &amp; Suitability</a><a class="chip" href="/stages/02-water-resources/">Stage 02: Water Resource Assessment</a></div>
     </div>
   </section>
-  <section class="module d-sell" id="module-4">
-    <div class="num"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-07"/></svg></div>
+  <section class="rm-mod d-sell" id="module-4">
+    <div class="art">
+      <a href="/stages/04-crop-planning/high-value-crops/" aria-label="Open module 4"><img src="/stages/04-crop-planning/assets/high-value-hero.svg" alt="" width="640" height="400" loading="lazy"></a>
+      <a class="btn" href="/stages/04-crop-planning/high-value-crops/">Open module 4 &rarr;</a>
+    </div>
     <div>
-      <h2>Module 4: High-value crop production guidance <span class="badge st-done">v0.1 built</span></h2>
+      <span class="eyebrow">Module 4 <span class="badge st-done">v0.1 built</span></span>
+      <h2>High-value crop production guidance</h2>
       <p class="q">Which high-value crops suit each irrigable area, and how should they be grown?</p>
       <p class="analogy">The menu is written only after we know the kitchen and the ingredients.</p>
-      <div class="cols">
-        <div class="box"><h3>Parts</h3><ul class="parts"><li><span class="badge st-done">v0.1 built</span><span><a href="/stages/04-crop-planning/high-value-crops/">4a Crop profiles for onion, tomato, hot pepper, potato and garlic</a></span></li><li><span class="badge st-done">v0.1 built</span><span><a href="/stages/04-crop-planning/high-value-crops/">4b Crops and planting dates per command area within monthly water and markets</a></span></li><li><span class="badge st-done">v0.1 built</span><span><a href="/stages/04-crop-planning/high-value-crops/">4c Dated production guides: nursery, irrigation per stage, inputs, harvest, post-harvest</a></span></li></ul></div>
-        <div class="box"><h3>Inputs</h3><ul><li>IrrigatedSuitability from module 3</li><li>Monthly water from module 2</li><li>Prices and market windows (stage 05)</li><li>Agronomic practice from research partners</li></ul></div>
-        <div class="box"><h3>Done when</h3><ul><li>Guides reviewed by extension and research partners</li><li>Recommendations tested on demonstration plots</li><li>Farmers and development agents can use them in the field</li></ul></div>
+      <h3>What the demo found</h3>
+      <div class="rm-results"><div><b>603 ha</b><span>planted with 5 high-value crops in the dry season</span></div><div><b>+28%</b><span>more net income from staggering the planting dates, with the same water</span></div></div>
+      <h3>Parts</h3>
+      <ul class="rm-parts"><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><a href="/stages/04-crop-planning/high-value-crops/">4a Crop profiles for onion, tomato, hot pepper, potato and garlic</a></span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><a href="/stages/04-crop-planning/high-value-crops/">4b Crops and planting dates per command area within monthly water and markets</a></span></li><li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><a href="/stages/04-crop-planning/high-value-crops/">4c Dated production guides: nursery, irrigation per stage, inputs, harvest</a></span></li></ul>
+      <div class="rm-cols">
+        <div class="box"><h3>Reads</h3><div class="rm-tags"><span>IrrigatedSuitability from module 3</span><span>Monthly water from module 2</span><span>Prices and market windows (stage 05)</span><span>Agronomic practice from research partners</span></div></div>
+        <div class="box"><h3>Done when</h3><ul><li>Guides reviewed by extension and research partners</li><li>Recommendations tested on demonstration plots</li></ul></div>
       </div>
-      <div class="out"><b>Hands to the next module:</b> CropGuide: recommended crops per command area, with calendar, inputs and irrigation schedule</div>
-      <div class="where"><a class="chip" href="/stages/04-crop-planning/">Stage 04</a><a class="chip" href="/stages/07-farm-production/">Stage 07</a></div>
+      <div class="rm-out"><span>Hands to stages 04 and 07 (planning and field work):</span><code>CropGuide</code><span class="arrow">&rarr;</span><span>recommended crops per command area, with calendar, inputs and irrigation schedule</span></div>
+      <div class="rm-where"><a class="chip" href="/stages/04-crop-planning/">Stage 04: Crop Selection &amp; Production Planning</a><a class="chip" href="/stages/07-farm-production/">Stage 07: Farm Implementation &amp; Production</a></div>
     </div>
   </section>
 
-  <section style="padding-top:26px">
+  <section id="validate" style="padding-top:30px">
+    <h2>Next: validate with real data</h2>
+    <p class="section-intro">The methods are built; the landscape is still synthetic. Validation follows the same order as the build, because each module's real output becomes the next module's real input. This is the data each step needs from the pilot woreda.</p>
+    <div class="rm-next">
+      <div class="card d-plan"><span class="k">Step 1</span><h3>Land</h3><ul><li>Land-cover and protected-area maps</li><li>Soil samples or the EthioSIS soil layers</li><li>Kebele land-use and grazing rules</li></ul></div>
+      <div class="card d-produce"><span class="k">Step 2</span><h3>Water</h3><ul><li>Gauged river flows or spot measurements</li><li>Well and spring inventory with yields</li><li>Existing schemes and their users</li></ul></div>
+      <div class="card d-plan"><span class="k">Step 3</span><h3>Irrigable land</h3><ul><li>Soil texture and salinity samples</li><li>Performance of existing schemes</li><li>Method costs from local suppliers</li></ul></div>
+      <div class="card d-sell"><span class="k">Step 4</span><h3>Crops</h3><ul><li>Local yields, costs and farm-gate prices</li><li>Market volumes per crop and month</li><li>Variety and practice advice from research centres</li></ul></div>
+    </div>
+    <div class="rm-cta"><p><strong>Hold some of this data, or can help collect it?</strong> Research institutes, woreda offices, water-user associations and cooperatives are potential partners for each step.</p><a class="btn primary" href="/contact.html">Collaborate on validation</a></div>
+  </section>
+
+  <section style="padding-top:30px">
     <h2>How each module is finished</h2>
-    <div class="principles">
+    <div class="rm-principles">
       <div class="card"><h3>Domain model first</h3><p>The words, records and rules are agreed before code: what "available", "water access" or "irrigable" mean, and who decides the thresholds.</p></div>
       <div class="card"><h3>Code with tests</h3><p>Python (PyTorch where learning helps), with tests for every rule and clear error messages when data is missing or misaligned.</p></div>
       <div class="card"><h3>Demo, then real data</h3><p>A synthetic demo shows how the method behaves; the pilot woreda's real layers replace it, with field checks.</p></div>
-      <div class="card"><h3>A page and a hand-off</h3><p>Each module gets a page with maps and a calculator, and a defined record that the next module reads.</p></div>
+      <div class="card"><h3>A page and a hand-off</h3><p>Each module gets a page with maps and a calculator, and a versioned record that the next module reads.</p></div>
     </div>
   </section>
 
-  <section style="padding-top:22px">
+  <section style="padding-top:30px">
     <h2>Phase 1 and the twelve stages</h2>
-    <p class="section-intro">Phase 1 does not replace the chain; it builds the chain's foundation first. Modules 1 and 2 deepen stages 01 and 02, module 3 joins them, and module 4 feeds the planning and field stages. Later phases complete the rest of the chain, from inputs to the market.</p>
-    <p><a class="btn" href="/#chain">See all twelve stages</a> <a class="btn" href="/pilot-map.html">See them on the pilot map</a></p>
+    <p class="section-intro">Phase 1 does not replace the chain; it builds the chain's foundation first. Modules 1 and 2 deepen stages 01 and 02, module 3 joins them, and module 4 feeds planning (04) and field work (07). Later phases complete the rest, from inputs to the market.</p>
+    <nav class="rm-chain" aria-label="The twelve stages, Phase 1 stages highlighted"><a class="d-plan on" href="/stages/01-land-intelligence/" title="01. Land Intelligence &amp; Suitability"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-01"/></svg>01<small>Phase 1</small></a><a class="d-plan on" href="/stages/02-water-resources/" title="02. Water Resource Assessment"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-02"/></svg>02<small>Phase 1</small></a><a class="d-plan" href="/stages/03-climate-intelligence/" title="03. Climate &amp; Seasonal Intelligence"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-03"/></svg>03</a><a class="d-plan on" href="/stages/04-crop-planning/" title="04. Crop Selection &amp; Production Planning"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-04"/></svg>04<small>Phase 1</small></a><a class="d-plan" href="/stages/05-market-intelligence/" title="05. Market Intelligence &amp; Demand Forecasting"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-05"/></svg>05</a><a class="d-produce" href="/stages/06-input-coordination/" title="06. Input &amp; Resource Coordination"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-06"/></svg>06</a><a class="d-produce on" href="/stages/07-farm-production/" title="07. Farm Implementation &amp; Production"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-07"/></svg>07<small>Phase 1</small></a><a class="d-produce" href="/stages/08-monitoring-risk/" title="08. Monitoring, Forecasting &amp; Risk"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-08"/></svg>08</a><a class="d-move" href="/stages/09-harvest-postharvest/" title="09. Harvest &amp; Post-harvest Management"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-09"/></svg>09</a><a class="d-move" href="/stages/10-storage-aggregation/" title="10. Storage, Processing &amp; Aggregation"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-10"/></svg>10</a><a class="d-move" href="/stages/11-logistics-transport/" title="11. Logistics &amp; Transportation"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-11"/></svg>11</a><a class="d-sell" href="/stages/12-market-distribution/" title="12. Market Distribution &amp; Customer Network"><svg aria-hidden="true"><use href="/assets/img/icons.svg#i-12"/></svg>12</a></nav>
+    <p style="margin-top:14px"><a class="btn" href="/#chain">See all twelve stages</a> <a class="btn" href="/pilot-map.html">See them on the pilot map</a></p>
   </section>
 </main>
 
