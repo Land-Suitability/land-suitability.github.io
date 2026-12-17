@@ -243,7 +243,6 @@
   "use strict";
   var form = document.getElementById("collab-form");
   if (!form) return;
-  var ISSUES = "https://github.com/Land-Suitability/land-suitability.github.io/issues/new";
   form.noValidate = true;                      // the script validates; without JavaScript the browser does
   function $(id) { return document.getElementById(id); }
   try {
@@ -292,7 +291,7 @@
           if (window.console) console.error("[collaborate] send failed", e);
           status.className = "status bad"; status.hidden = false;
           status.innerHTML = "<strong>The message could not be sent.</strong> " + e.message.replace(/[<>&]/g, "") +
-            ' Please try again in a moment, or <a href="' + ISSUES + '?title=' + encodeURIComponent("Collaboration: " + field.value) + '">open an issue on GitHub</a> instead.';
+            ' Your answers are still in the form: please try sending again in a few minutes.';
           status.focus();
           btn.disabled = false; btn.textContent = "Send collaboration request";
         });
